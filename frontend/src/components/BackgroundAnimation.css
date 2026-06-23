@@ -1,0 +1,12 @@
+/* src/components/BackgroundAnimation.css */
+.background-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: normal;
+  transition: opacity 1s ease-in-out;
+}

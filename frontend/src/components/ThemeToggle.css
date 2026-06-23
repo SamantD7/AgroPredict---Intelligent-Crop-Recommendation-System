@@ -1,0 +1,76 @@
+/* src/components/ThemeToggle.css */
+.theme-toggle-btn {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: var(--t-elastic);
+  overflow: hidden;
+  z-index: 100;
+  outline: none;
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.1) rotate(15deg);
+  background: var(--primary-accent);
+  border-color: var(--primary-accent);
+}
+
+.theme-toggle-btn:hover svg {
+  color: #ffffff;
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.icon-container {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.icon-container.is-dark {
+  transform: rotate(180deg);
+}
+
+.sun-icon, .moon-icon {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  color: var(--text-main);
+  transition: var(--t-smooth);
+}
+
+/* Toggle displays */
+.icon-container.is-dark .sun-icon {
+  opacity: 0;
+  transform: scale(0) rotate(-90deg);
+}
+
+.icon-container:not(.is-dark) .moon-icon {
+  opacity: 0;
+  transform: scale(0) rotate(90deg);
+}
+
+.icon-container.is-dark .moon-icon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  color: #34d399;
+}
+
+.icon-container:not(.is-dark) .sun-icon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  color: #eab308;
+}

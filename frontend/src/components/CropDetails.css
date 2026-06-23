@@ -1,0 +1,318 @@
+/* src/components/CropDetails.css */
+.crop-details {
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+  transition: var(--t-smooth);
+}
+
+/* Morphing Banner Header */
+.crop-banner {
+  position: relative;
+  background: var(--crop-gradient);
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  border-bottom: 1px solid var(--card-border);
+  overflow: hidden;
+}
+
+.banner-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 150px;
+  height: 150px;
+  background: var(--crop-primary);
+  filter: blur(60px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.crop-emoji-wrapper {
+  font-size: 4rem;
+  width: 90px;
+  height: 90px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.crop-header-text {
+  z-index: 10;
+}
+
+.crop-header-text .badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.crop-header-text h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.crop-header-text .scientific-name {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+  margin-top: 2px;
+}
+
+/* Body Content */
+.details-body {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.details-body h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  color: var(--text-main);
+  border-bottom: 2px solid var(--card-border);
+  padding-bottom: 6px;
+  display: inline-block;
+}
+
+.info-section p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Analysis Dashboard */
+.analysis-section .section-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+.metrics-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.metric-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric-row-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metric-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.metric-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.metric-badge.is-ideal {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+}
+
+.metric-badge.is-moderate {
+  background: rgba(234, 179, 8, 0.12);
+  color: #eab308;
+}
+
+.metric-badge.is-low {
+  background: rgba(59, 130, 246, 0.12);
+  color: #3b82f6;
+}
+
+.metric-badge.is-high {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+/* Custom Comparative Progress slider */
+.comparison-slider-container {
+  height: 28px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.slider-bar-bg {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background: rgba(0,0,0,0.06);
+  border-radius: 99px;
+}
+
+:root.dark .slider-bar-bg {
+  background: rgba(255,255,255,0.08);
+}
+
+.ideal-zone {
+  position: absolute;
+  height: 100%;
+  background: rgba(16, 185, 129, 0.15);
+  border-left: 1px dashed rgba(16, 185, 129, 0.4);
+  border-right: 1px dashed rgba(16, 185, 129, 0.4);
+}
+
+:root.dark .ideal-zone {
+  background: rgba(52, 211, 153, 0.15);
+}
+
+.marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* Ideal Standard Marker Anchor */
+.ideal-marker {
+  width: 4px;
+  height: 14px;
+  background: #10b981;
+  border-radius: 2px;
+  z-index: 15;
+}
+
+.ideal-marker .marker-label {
+  position: absolute;
+  bottom: 12px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #10b981;
+  background: var(--card-bg);
+  padding: 1px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* User metric marker */
+.current-marker {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  z-index: 20;
+  border: 2px solid white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+:root.dark .current-marker {
+  border-color: #0b1329;
+}
+
+.current-marker.is-ideal { background: #10b981; box-shadow: 0 0 10px #10b981; }
+.current-marker.is-moderate { background: #eab308; box-shadow: 0 0 10px #eab308; }
+.current-marker.is-low { background: #3b82f6; box-shadow: 0 0 10px #3b82f6; }
+.current-marker.is-high { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+
+.current-marker .marker-value {
+  position: absolute;
+  top: 14px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-main);
+  background: var(--card-bg);
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--card-border);
+  white-space: nowrap;
+}
+
+.metric-row-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+.metric-row-footer strong {
+  color: var(--text-muted);
+}
+
+/* Guidance Tips */
+.tips-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tips-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: var(--t-smooth);
+}
+
+.tips-list li:hover {
+  transform: translateX(4px);
+}
+
+.tips-list .bullet-point {
+  color: var(--crop-primary);
+  font-size: 1.1rem;
+  line-height: 1.1;
+  text-shadow: 0 0 8px var(--crop-glow);
+}
+
+.tips-list p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .crop-banner {
+    padding: 24px;
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  .crop-emoji-wrapper {
+    width: 80px;
+    height: 80px;
+    font-size: 3.2rem;
+  }
+  .details-body {
+    padding: 20px;
+  }
+}

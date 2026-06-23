@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Recommendation System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =====================================================================
+           AGRICULTURAL THEME MODERN CSS PALETTE
+           ===================================================================== */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #115e59 0%, #0f172a 100%); /* Deep Teal to Slate */
+            --accent-success: #10b981;   /* Vibrant Leaf Green */
+            --accent-hover: #059669;
+            --bg-light: #f8fafc;         /* Soft Off-White background */
+            --text-main: #334155;        /* Charcoal body text */
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Container Card */
+        .app-container {
+            background-color: var(--card-bg);
+            max-width: 700px;
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        /* Header block with thematic gradient background */
+        .app-header {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            padding: 35px 40px;
+            text-align: center;
+        }
+
+        .app-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .app-header p {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            font-weight: 300;
+        }
+
+        /* Form Grid Layout */
+        #crop-form {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Let the Rainfall metric span across both columns smoothly */
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e293b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--accent-success);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        }
+
+        input[type="number"]::placeholder {
+            color: #cbd5e1;
+        }
+
+        /* Action Form Button */
+        button[type="submit"] {
+            grid-column: span 2;
+            background-color: var(--accent-success);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(1px);
+        }
+
+        /* Output Card Displays */
+        .result-box {
+            grid-column: span 2;
+            text-align: center;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .result-box p {
+            padding: 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        /* State Classes injected dynamically by JavaScript hooks */
+        .status-loading {
+            background-color: #fef3c7;
+            color: #d97706 !important;
+            border: 1px dashed #fcd34d;
+        }
+
+        .status-success {
+            background-color: #ecfdf5;
+            color: #065f46 !important;
+            border: 1px solid #a7f3d0;
+            font-size: 1.35rem !important;
+        }
+
+        .status-success span {
+            text-decoration: underline;
+            color: #047857;
+            font-weight: 700;
+        }
+
+        .status-error {
+            background-color: #fef2f2;
+            color: #dc2626 !important;
+            border: 1px solid #fecaca;
+        }
+
+        /* Simple entry macro-animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Mobile Breakpoint Layout adjustments */
+        @media (max-width: 600px) {
+            #crop-form {
+                grid-template-columns: 1fr;
+                padding: 24px;
+                gap: 16px;
+            }
+            .form-group.full-width, button[type="submit"], .result-box {
+                grid-column: span 1;
+            }
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="app-header">
+            <h1>Smart Crop Recommendation System</h1>
+            <p>Input soil chemistry parameters and climate metrics to predict the optimal cultivation match</p>
+        </div>
+
+        <form id="crop-form">
+            <div class="form-group">
+                <label for="N">Nitrogen (N)</label>
+                <input type="number" id="N" step="any" placeholder="e.g. 90" required>
+            </div>
+            <div class="form-group">
+                <label for="P">Phosphorus (P)</label>
+                <input type="number" id="P" step="any" placeholder="e.g. 42" required>
+            </div>
+            <div class="form-group">
+                <label for="K">Potassium (K)</label>
+                <input type="number" id="K" step="any" placeholder="e.g. 43" required>
+            </div>
+            <div class="form-group">
+                <label for="temperature">Temperature (°C)</label>
+                <input type="number" id="temperature" step="any" placeholder="e.g. 21.5" required>
+            </div>
+            <div class="form-group">
+                <label for="humidity">Relative Humidity (%)</label>
+                <input type="number" id="humidity" step="any" placeholder="e.g. 82.3" required>
+            </div>
+            <div class="form-group">
+                <label for="ph">Soil pH (0 - 14)</label>
+                <input type="number" id="ph" step="any" placeholder="e.g. 6.5" required>
+            </div>
+            <div class="form-group full-width">
+                <label for="rainfall">Rainfall (mm)</label>
+                <input type="number" id="rainfall" step="any" placeholder="e.g. 202.9" required>
+            </div>
+        
+            <button type="submit">Recommend Optimal Crop</button>
+            
+            <div id="prediction-result" class="result-box"></div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('crop-form').addEventListener('submit', async function(event) {
+            // 1. Terminate default structural browser page refresh loops
+            event.preventDefault(); 
+        
+            // 2. Parse text input targets into clean machine numeric floats
+            const payload = {
+                N: parseFloat(document.getElementById('N').value),
+                P: parseFloat(document.getElementById('P').value),
+                K: parseFloat(document.getElementById('K').value),
+                temperature: parseFloat(document.getElementById('temperature').value),
+                humidity: parseFloat(document.getElementById('humidity').value),
+                ph: parseFloat(document.getElementById('ph').value),
+                rainfall: parseFloat(document.getElementById('rainfall').value)
+            };
+        
+            const resultUI = document.getElementById('prediction-result');
+            // Inject animated amber loading state indicator card
+            resultUI.innerHTML = "<p class='status-loading'>Running classification inference matching analytics...</p>";
+        
+            try {
+                // 3. Make the asynchronous network request to the local FastAPI python service port
+                const networkResponse = await fetch('http://127.0.0.1:8000/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+        
+                const dataResponse = await networkResponse.json();
+        
+                // 4. Inspect status output parameters and map results straight into your clean layout card templates
+                if (dataResponse.status === "success") {
+                    const recommendedCropName = dataResponse.recommended_crop.toUpperCase();
+                    resultUI.innerHTML = `<p class='status-success'>Recommended Crop: <span>${recommendedCropName}</span></p>`;
+                } else {
+                    resultUI.innerHTML = "<p class='status-error'>The classification matrix failed to output a label confirmation.</p>";
+                }
+        
+            } catch (networkError) {
+                console.error("Connection Intercept Error:", networkError);
+                resultUI.innerHTML = "<p class='status-error'>Failed to establish communication pipeline with backend FastAPI microservice.</p>";
+            }
+        });
+    </script>
+
+</body>
+</html>
